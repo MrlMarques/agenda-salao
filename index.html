@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Salão</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d97706"> <!-- Douradão -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #111827; /* Preto/Cinza escuro */
+      color: #f3f4f6;
+    }
+    .aba-ativa { border-bottom: 2px solid #eab308; color: #eab308; }
+    .escondido { display: none; }
+  </style>
+</head>
+<body class="h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-black p-4 text-center border-b border-yellow-600">
+    <h1 class="text-2xl font-bold text-yellow-500">AGENDA SALÃO</h1>
+  </header>
+
+  <!-- Navegação das Abas -->
+  <nav class="flex justify-around bg-gray-900 p-2">
+    <button id="btn-visao" class="aba-ativa font-bold p-2 w-1/2" onclick="mudarAba('visao')">Visão Geral</button>
+    <button id="btn-novo" class="text-gray-400 font-bold p-2 w-1/2" onclick="mudarAba('novo')">Novo Agendamento</button>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="p-4 flex-1 overflow-y-auto">
+    
+    <!-- Aba: Visão Geral -->
+    <section id="aba-visao">
+      <h2 class="text-xl mb-4 text-yellow-500">Horários de Hoje</h2>
+      <div id="lista-agendamentos" class="space-y-3">
+        <!-- Os cards de clientes vão aparecer aqui via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Aba: Novo Agendamento -->
+    <section id="aba-novo" class="escondido">
+      <h2 class="text-xl mb-4 text-yellow-500">Marcar Cliente</h2>
+      <form id="form-agendamento" class="flex flex-col gap-4">
+        <div>
+          <label class="block text-sm mb-1 text-gray-300">Nome do Cliente</label>
+          <input type="text" id="nome" required class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white focus:outline-none focus:border-yellow-500">
+        </div>
+        <div>
+          <label class="block text-sm mb-1 text-gray-300">Horário</label>
+          <input type="time" id="horario" required class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white focus:outline-none focus:border-yellow-500">
+        </div>
+        <div>
+          <label class="block text-sm mb-1 text-gray-300">Serviço (Corte, Barba, etc)</label>
+          <input type="text" id="servico" required class="w-full p-2 bg-gray-800 border border-gray-700 rounded text-white focus:outline-none focus:border-yellow-500">
+        </div>
+        <button type="submit" class="bg-yellow-600 hover:bg-yellow-500 text-black font-bold p-3 rounded mt-2">
+          SALVAR AGENDAMENTO
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
