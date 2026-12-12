@@ -87,6 +87,22 @@ function senhaDoPainelConfere(chave) {
 function doGet(e) {
   const acao = e.parameter.acao;
 
+  // Diagnóstico sem dados pessoais: quantos agendamentos o script enxerga
+  // e como ele está lendo data, horário, serviço e status de cada um.
+  if (acao === 'diagnostico') {
+    const arquivo = SpreadsheetApp.getActiveSpreadsheet();
+    return respostaJson({
+      ok: true,
+      planilha: arquivo.getName(),
+      fusoPlanilha: arquivo.getSpreadsheetTimeZone(),
+      aba: planilha().getName(),
+      total: lerAgendamentos().length,
+      registros: lerAgendamentos().map(a => ({
+        data: a.data, horario: a.horario, servico: a.servico, status: a.status
+      }))
+    });
+  }
+
   if (acao === 'listar' || acao === 'resumo') {
     const conferencia = senhaDoPainelConfere(e.parameter.chave);
     if (conferencia === 'nao_configurada') {
