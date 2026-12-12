@@ -114,6 +114,7 @@
   </style>
   <style>
     .escondido { display: none !important; }
+    .logo-salao { aspect-ratio: 900 / 682; }
     .dia-calendario { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 9999px; font-size: 0.9rem; position: relative; }
     .dia-calendario.hoje { outline: 2px solid var(--dourado); outline-offset: -2px; font-weight: 700; }
     .dia-calendario.selecionado { background: linear-gradient(135deg, #e5c15c, #c9a227); color: #fff; font-weight: 700; }
@@ -133,7 +134,7 @@
 
   <!-- Tela de senha das funcionárias -->
   <section id="tela-senha" class="flex-1 flex flex-col items-center justify-center px-6 py-10">
-    <div class="logo-salao" role="img" aria-label="Espaço Luxo &amp; Charme Store"></div>
+    <div class="logo-salao" role="img" aria-label="Espaço Luxo &amp; Charme Store" style="width: min(58vw, 220px);"></div>
     <h1 class="fonte-titulo text-3xl font-semibold mt-4 mb-1" style="color: var(--dourado);">Painel do salão</h1>
     <p class="text-sm mb-6" style="color: #a98a5b;">Área das funcionárias</p>
     <form id="form-senha" class="w-full max-w-xs flex flex-col gap-3">
@@ -151,7 +152,7 @@
   <div id="painel" class="escondido flex-1 flex flex-col">
     <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-amber-100">
       <div class="max-w-xl mx-auto px-4 py-3 flex items-center gap-3">
-        <div class="logo-salao shrink-0" role="img" aria-label="Espaço Luxo &amp; Charme Store" style="width: min(30vw, 120px);"></div>
+        <div class="logo-salao shrink-0" role="img" aria-label="Espaço Luxo &amp; Charme Store" style="width: min(28vw, 110px);"></div>
         <div class="flex-1 min-w-0">
           <h1 class="fonte-titulo text-2xl sm:text-3xl font-semibold leading-tight" style="color: var(--dourado);">Painel do salão</h1>
           <p class="text-xs sm:text-sm" style="color: #a98a5b;">Agendamentos das funcionárias</p>
