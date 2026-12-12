@@ -15,23 +15,87 @@
     }
     .aba-ativa { border-bottom: 2px solid #eab308; color: #eab308; }
     .escondido { display: none; }
+
+    /* ===== Animação de entrada ===== */
+    /* Tela inicial que cobre tudo e some sozinha */
+    #tela-entrada {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      animation: tela-sair 0.6s ease 1.5s forwards;
+    }
+    .titulo-entrada {
+      color: #eab308;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 0.35em;
+      text-align: center;
+      animation: surgir 0.9s ease both;
+    }
+    .linha-dourada {
+      height: 2px;
+      background-color: #eab308;
+      animation: linha-crescer 0.9s ease 0.3s both;
+    }
+    .subtitulo-entrada {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      animation: surgir 0.9s ease 0.5s both;
+    }
+    /* Conteúdo principal entra deslizando de leve, um pedaço de cada vez */
+    .entrada-suave { animation: surgir 0.7s ease both; }
+    .atraso-1 { animation-delay: 1.6s; }
+    .atraso-2 { animation-delay: 1.75s; }
+    .atraso-3 { animation-delay: 1.9s; }
+
+    @keyframes surgir {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes linha-crescer {
+      from { width: 0; }
+      to   { width: 140px; }
+    }
+    @keyframes tela-sair {
+      to { opacity: 0; visibility: hidden; }
+    }
+    /* Quem prefere menos movimento no celular não vê a animação */
+    @media (prefers-reduced-motion: reduce) {
+      #tela-entrada { display: none; }
+      .entrada-suave, .titulo-entrada, .linha-dourada, .subtitulo-entrada {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col">
 
+  <!-- Tela de entrada animada -->
+  <div id="tela-entrada" aria-hidden="true">
+    <div class="titulo-entrada">AGENDA SALÃO</div>
+    <div class="linha-dourada"></div>
+    <p class="subtitulo-entrada">Seus horários, no esquema.</p>
+  </div>
+
   <!-- Header -->
-  <header class="bg-black p-4 text-center border-b border-yellow-600">
+  <header class="bg-black p-4 text-center border-b border-yellow-600 entrada-suave atraso-1">
     <h1 class="text-2xl font-bold text-yellow-500">AGENDA SALÃO</h1>
   </header>
 
   <!-- Navegação das Abas -->
-  <nav class="flex justify-around bg-gray-900 p-2">
+  <nav class="flex justify-around bg-gray-900 p-2 entrada-suave atraso-2">
     <button id="btn-visao" class="aba-ativa font-bold p-2 w-1/2" onclick="mudarAba('visao')">Visão Geral</button>
     <button id="btn-novo" class="text-gray-400 font-bold p-2 w-1/2" onclick="mudarAba('novo')">Novo Agendamento</button>
   </nav>
 
   <!-- Conteúdo Principal -->
-  <main class="p-4 flex-1 overflow-y-auto">
+  <main class="p-4 flex-1 overflow-y-auto entrada-suave atraso-3">
     
     <!-- Aba: Visão Geral -->
     <section id="aba-visao">
