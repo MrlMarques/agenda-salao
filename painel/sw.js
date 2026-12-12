@@ -1,4 +1,4 @@
-const CACHE_NAME = 'luxo-charme-painel-v1';
+const CACHE_NAME = 'luxo-charme-painel-v2';
 const urlsToCache = ['./', './index.html', './js/app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
