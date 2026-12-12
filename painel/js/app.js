@@ -217,7 +217,7 @@ function renderizarResumo(agendamentos) {
 }
 
 function linkLembrete(a) {
-  const [ano, mes, dia] = dataSelecionada.split('-');
+  const [ano, mes, dia] = diaSelecionado.split('-');
   const mensagem = `Olá, ${a.nome}! ✨ Aqui é do Espaço Luxo & Charme. Passando para lembrar do seu agendamento de ${a.servico} no dia ${dia}/${mes}/${ano} às ${a.horario}. Qualquer imprevisto, é só nos avisar por aqui. Te esperamos! 💛`;
   return `https://wa.me/55${a.telefone.replace(/\D/g, '')}?text=${encodeURIComponent(mensagem)}`;
 }
