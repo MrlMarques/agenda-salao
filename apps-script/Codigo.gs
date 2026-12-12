@@ -123,3 +123,48 @@ function doPost(e) {
     trava.releaseLock();
   }
 }
+
+// Rode esta função uma vez (▶ Executar) se quiser que o script
+// crie e formate as abas sozinho. Na planilha que já criamos,
+// ela já está pronta e esta função não é necessária.
+function prepararPlanilha() {
+  const arquivo = SpreadsheetApp.getActiveSpreadsheet();
+
+  let agendamentos = arquivo.getSheetByName('Agendamentos');
+  if (!agendamentos) agendamentos = arquivo.insertSheet('Agendamentos');
+
+  const cabecalho = ['ID', 'Criado em', 'Nome', 'Telefone', 'Serviço',
+                     'Preço', 'Data', 'Horário', 'Pagamento', 'Status'];
+  agendamentos.getRange(1, 1, 1, cabecalho.length).setValues([cabecalho]);
+  agendamentos.getRange(1, 1, 1, cabecalho.length)
+    .setBackground('#c9a227')
+    .setFontColor('#ffffff')
+    .setFontWeight('bold')
+    .setHorizontalAlignment('center');
+  agendamentos.setFrozenRows(1);
+
+  let servicos = arquivo.getSheetByName('Servicos');
+  if (!servicos) servicos = arquivo.insertSheet('Servicos');
+
+  if (servicos.getLastRow() === 0) {
+    servicos.getRange(1, 1, 11, 3).setValues([
+      ['Serviço', 'Preço', 'Ativo'],
+      ['Corte feminino', 80, 'Sim'],
+      ['Escova', 60, 'Sim'],
+      ['Coloração', 180, 'Sim'],
+      ['Luzes / Mechas', 250, 'Sim'],
+      ['Hidratação', 90, 'Sim'],
+      ['Manicure', 45, 'Sim'],
+      ['Pedicure', 50, 'Sim'],
+      ['Design de sobrancelha', 40, 'Sim'],
+      ['Maquiagem', 120, 'Sim'],
+      ['Penteado', 100, 'Sim']
+    ]);
+    servicos.getRange(1, 1, 1, 3)
+      .setBackground('#c9a227')
+      .setFontColor('#ffffff')
+      .setFontWeight('bold')
+      .setHorizontalAlignment('center');
+    servicos.setFrozenRows(1);
+  }
+}
