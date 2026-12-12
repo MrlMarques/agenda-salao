@@ -114,6 +114,7 @@ async function selecionarDia(iso) {
 }
 
 function mostrarAgendamentos(agendamentos) {
+  renderizarResumo(agendamentos);
   const [ano, mes, dia] = diaSelecionado.split('-').map(Number);
   tituloDia.textContent = new Date(ano, mes - 1, dia)
     .toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
