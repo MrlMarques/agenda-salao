@@ -1,4 +1,4 @@
-const CACHE_NAME = 'luxo-charme-cache-v3';
+const CACHE_NAME = 'luxo-charme-cache-v4';
 const urlsToCache = ['./', './index.html', './js/app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {

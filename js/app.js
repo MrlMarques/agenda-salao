@@ -1,29 +1,25 @@
-// Controle de Abas
-function mudarAba(aba) {
-  document.getElementById('aba-visao').classList.add('escondido');
-  document.getElementById('aba-novo').classList.add('escondido');
-  document.getElementById('btn-visao').classList.remove('aba-ativa');
-  document.getElementById('btn-novo').classList.remove('aba-ativa');
-
-  if (aba === 'visao') {
-    document.getElementById('aba-visao').classList.remove('escondido');
-    document.getElementById('btn-visao').classList.add('aba-ativa');
-    carregarAgendamentos();
-  } else {
-    document.getElementById('aba-novo').classList.remove('escondido');
-    document.getElementById('btn-novo').classList.add('aba-ativa');
-  }
-}
-
-// Lógica de Salvar e Listar
-const form = document.getElementById('form-agendamento');
-const lista = document.getElementById('lista-agendamentos');
-
 // WhatsApp do salão que recebe os agendamentos
 const WHATSAPP_SALAO = '5512991421077';
 
+const form = document.getElementById('form-agendamento');
 const selectServico = document.getElementById('servico');
 const resumo = document.getElementById('resumo');
+const campoTelefone = document.getElementById('telefone');
+
+// Máscara do telefone: (DD) 9XXXX-XXXX enquanto digita
+campoTelefone.addEventListener('input', () => {
+  let numeros = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
+
+  if (numeros.length > 6) {
+    campoTelefone.value = `(${numeros.slice(0, 2)}) ${numeros.slice(2, 7)}-${numeros.slice(7)}`;
+  } else if (numeros.length > 2) {
+    campoTelefone.value = `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
+  } else if (numeros.length > 0) {
+    campoTelefone.value = `(${numeros}`;
+  } else {
+    campoTelefone.value = '';
+  }
+});
 
 function precoDoServico() {
   const opcao = selectServico.options[selectServico.selectedIndex];
@@ -42,21 +38,23 @@ selectServico.addEventListener('change', () => {
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
+  const telefoneNumeros = campoTelefone.value.replace(/\D/g, '');
+  if (telefoneNumeros.length < 10) {
+    campoTelefone.setCustomValidity('Confira o telefone com DDD, por exemplo (12) 99999-9999.');
+    campoTelefone.reportValidity();
+    return;
+  }
+  campoTelefone.setCustomValidity('');
+
   const agendamento = {
     nome: document.getElementById('nome').value,
-    telefone: document.getElementById('telefone').value,
+    telefone: campoTelefone.value,
     servico: selectServico.value,
     preco: precoDoServico(),
     data: document.getElementById('data').value,
     horario: document.getElementById('horario').value,
     pagamento: document.getElementById('pagamento').value
   };
-
-  // Salva também no aparelho, pra aba Visão Geral
-  let agendamentos = JSON.parse(localStorage.getItem('agenda-salao')) || [];
-  agendamentos.push(agendamento);
-  agendamentos.sort((a, b) => (a.data + a.horario).localeCompare(b.data + b.horario));
-  localStorage.setItem('agenda-salao', JSON.stringify(agendamentos));
 
   const dataBonita = agendamento.data.split('-').reverse().join('/');
   const mensagem = [
@@ -73,35 +71,7 @@ form.addEventListener('submit', (e) => {
 
   form.reset();
   resumo.classList.add('hidden');
-  mudarAba('visao');
 });
-
-function carregarAgendamentos() {
-  const agendamentos = JSON.parse(localStorage.getItem('agenda-salao')) || [];
-  lista.innerHTML = '';
-
-  if (agendamentos.length === 0) {
-    lista.innerHTML = '<p class="text-center mt-10" style="color: #a98a5b;">Nenhum cliente agendado pra hoje.</p>';
-    return;
-  }
-
-  agendamentos.forEach((item) => {
-    lista.innerHTML += `
-      <div class="bg-white/85 backdrop-blur p-4 border border-amber-100 border-l-4 rounded-2xl flex justify-between items-center shadow-lg shadow-amber-100" style="border-left-color: #d4af37;">
-        <div>
-          <h3 class="font-bold text-lg" style="color: #4a3421;">${item.nome}</h3>
-          <p class="text-sm" style="color: #a98a5b;">${item.servico}${item.preco ? ' · ' + formatarPreco(item.preco) : ''}</p>
-        </div>
-        <div class="font-bold text-xl" style="color: #b8860b;">
-          ${item.horario}
-        </div>
-      </div>
-    `;
-  });
-}
-
-// Iniciar carregando a lista
-carregarAgendamentos();
 
 // Registro do Service Worker pro PWA
 if ('serviceWorker' in navigator) {
