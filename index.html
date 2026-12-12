@@ -122,9 +122,12 @@
     .botao-com-icone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     input, select { transition: border-color .2s ease, box-shadow .2s ease; }
     input:focus, select:focus { border-color: var(--dourado) !important; box-shadow: 0 0 0 3px rgba(201, 162, 39, .18); }
+    html { scroll-behavior: smooth; }
+    .cartao-servico { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; cursor: pointer; }
+    .cartao-servico:hover, .cartao-servico:focus-visible { transform: translateY(-3px); border-color: var(--dourado); box-shadow: 0 14px 30px rgba(201,162,39,.18); outline: none; }
   </style>
 </head>
-<body class="h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
   <!-- Ícones do salão (SVG, sem depender de fonte externa) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -154,13 +157,110 @@
   <header class="bg-white/70 backdrop-blur p-3 text-center border-b border-amber-200 entrada-suave atraso-1">
     <div class="logo-salao mx-auto" role="img" aria-label="Espaço Luxo e Charme Store"
          style="width: min(58vw, 220px); aspect-ratio: 900 / 682;"></div>
+    <p class="fonte-titulo italic text-xl sm:text-2xl text-center mt-1" style="color: #a98a5b;">Onde o luxo encontra sua essência</p>
+    <p class="text-sm sm:text-base text-center max-w-md mx-auto mt-2 px-4" style="color: #8a6d3b;">Escolha o serviço, o dia e o horário. A confirmação chega pelo WhatsApp, sem fila e sem espera.</p>
+    <div class="flex flex-wrap justify-center gap-3 mt-5 px-4">
+      <a href="#aba-novo" class="botao-com-icone text-white font-bold px-6 py-3 rounded-full shadow-lg shadow-amber-200 transition hover:brightness-110" style="background: linear-gradient(135deg, #e5c15c, #c9a227);"><svg class="icone" aria-hidden="true"><use href="#icone-calendario"></use></svg>Agendar agora</a>
+      <a href="#servicos" class="botao-com-icone font-semibold px-6 py-3 rounded-full border border-amber-200 bg-white/80" style="color: #8a6d3b;"><svg class="icone" aria-hidden="true"><use href="#icone-tesoura"></use></svg>Ver serviços</a>
+    </div>
   </header>
 
   <!-- Conteúdo Principal -->
-  <main class="p-4 flex-1 overflow-y-auto entrada-suave atraso-3">
+  <main class="px-4 pb-4 flex-1 entrada-suave atraso-3 w-full max-w-5xl mx-auto">
+
+
+    <!-- Serviços em destaque -->
+    <section id="servicos" class="pt-10 scroll-mt-6">
+      <h2 class="fonte-titulo text-3xl sm:text-4xl font-semibold text-center" style="color: var(--dourado);">Nossos serviços</h2>
+      <p class="text-sm text-center mt-1 mb-5" style="color: #a98a5b;">Toque em um serviço para começar o agendamento já com ele selecionado.</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+        <button type="button" data-servico="Corte feminino" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Corte feminino</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 80,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Escova" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Escova</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 60,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Coloração" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Coloração</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 180,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Luzes / Mechas" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Luzes / Mechas</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 250,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Hidratação" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Hidratação</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 90,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Manicure" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Manicure</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 45,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Pedicure" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Pedicure</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 50,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Design de sobrancelha" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Design de sobrancelha</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 40,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Maquiagem" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Maquiagem</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 120,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+        <button type="button" data-servico="Penteado" class="cartao-servico text-left bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100">
+          <svg class="icone mb-2" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <span class="block font-semibold leading-snug">Penteado</span>
+          <span class="block text-sm mt-1" style="color: #a98a5b;">R$ 100,00</span>
+          <span class="block text-xs font-semibold mt-2" style="color: var(--dourado);">Agendar este serviço</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="pt-10">
+      <h2 class="fonte-titulo text-3xl sm:text-4xl font-semibold text-center" style="color: var(--dourado);">Como funciona</h2>
+      <div class="grid sm:grid-cols-3 gap-3 mt-5">
+        <article class="bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-5 text-center shadow-lg shadow-amber-100">
+          <svg class="icone mx-auto mb-2" style="color: var(--dourado); width:26px; height:26px;" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+          <h3 class="font-semibold">1. Escolha o serviço</h3>
+          <p class="text-sm mt-1" style="color: #a98a5b;">Veja os serviços e valores e toque no que você quer.</p>
+        </article>
+        <article class="bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-5 text-center shadow-lg shadow-amber-100">
+          <svg class="icone mx-auto mb-2" style="color: var(--dourado); width:26px; height:26px;" aria-hidden="true"><use href="#icone-calendario"></use></svg>
+          <h3 class="font-semibold">2. Dia e horário</h3>
+          <p class="text-sm mt-1" style="color: #a98a5b;">Horários já agendados aparecem marcados como ocupados.</p>
+        </article>
+        <article class="bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-5 text-center shadow-lg shadow-amber-100">
+          <svg class="icone mx-auto mb-2" style="color: #128c7e; width:26px; height:26px;" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>
+          <h3 class="font-semibold">3. Confirme no WhatsApp</h3>
+          <p class="text-sm mt-1" style="color: #a98a5b;">O pedido chega pronto no WhatsApp do salão para confirmar.</p>
+        </article>
+      </div>
+    </section>
 
     <!-- Agendamento -->
-    <section id="aba-novo" class="max-w-xl sm:max-w-2xl mx-auto w-full">
+    <section id="aba-novo" class="max-w-xl sm:max-w-2xl mx-auto w-full pt-10 scroll-mt-6">
       <h2 class="fonte-titulo text-3xl font-semibold mb-3 text-center" style="color: var(--dourado);">Agende seu horário</h2>
       <div class="flex flex-wrap justify-center gap-2 mb-5 text-xs font-medium" style="color: #8a6d3b;">
         <span class="inline-flex items-center gap-1.5 bg-white/70 border border-amber-100 rounded-full px-3 py-1.5"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-calendario"></use></svg>Agendamento online</span>
@@ -233,6 +333,16 @@
     </section>
 
   </main>
+
+
+  <footer class="mt-10 border-t border-amber-100 bg-white/60 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-8 flex flex-col items-center text-center gap-2">
+      <div class="logo-salao" role="img" aria-label="Espaço Luxo &amp; Charme Store" style="width: min(42vw, 150px); aspect-ratio: 900 / 682;"></div>
+      <p class="fonte-titulo italic text-lg" style="color: #a98a5b;">Onde o luxo encontra sua essência</p>
+      <a class="botao-com-icone text-sm font-semibold text-white px-5 py-2.5 rounded-full mt-2" style="background: linear-gradient(135deg, #25d366, #128c7e);" href="https://wa.me/5512991421077" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>(12) 99142-1077</a>
+      <p class="text-xs mt-2" style="color: #a98a5b;">Espaço Luxo &amp; Charme Store · Agendamento online</p>
+    </div>
+  </footer>
 
   <script src="js/app.js"></script>
 </body>
