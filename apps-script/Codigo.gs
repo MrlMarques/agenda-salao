@@ -1,0 +1,170 @@
+/**
+ * Espaço Luxo & Charme — ponte entre o PWA e a planilha (banco de dados)
+ *
+ * Como publicar:
+ * 1. Abra a planilha "Espaço Luxo & Charme — Banco de Dados de Agendamentos"
+ * 2. Extensões > Apps Script, apague o conteúdo e cole este código
+ * 3. Implantar > Nova implantação > App da web
+ *    - Executar como: Eu
+ *    - Quem pode acessar: Qualquer pessoa
+ * 4. Copie a URL gerada (.../exec) e cole em URL_PLANILHA no js/app.js do PWA
+ *
+ * Regra de conflito: o mesmo serviço não pode ser agendado duas vezes
+ * na mesma data e horário (agendamentos cancelados não bloqueiam).
+ */
+
+const ABA = 'Agendamentos';
+
+function planilha() {
+  return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ABA);
+}
+
+function respostaJson(objeto) {
+  return ContentService
+    .createTextOutput(JSON.stringify(objeto))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Normaliza data para "aaaa-mm-dd" e horário para "hh:mm",
+// venham eles como texto ou como célula de data/hora da planilha.
+function normalizarData(valor) {
+  if (valor instanceof Date) {
+    return Utilities.formatDate(valor, 'America/Sao_Paulo', 'yyyy-MM-dd');
+  }
+  return String(valor).slice(0, 10);
+}
+
+function normalizarHorario(valor) {
+  if (valor instanceof Date) {
+    return Utilities.formatDate(valor, 'America/Sao_Paulo', 'HH:mm');
+  }
+  return String(valor).slice(0, 5);
+}
+
+function lerAgendamentos() {
+  const valores = planilha().getDataRange().getValues();
+  return valores.slice(1).map(linha => ({
+    id: linha[0],
+    criadoEm: linha[1],
+    nome: linha[2],
+    telefone: linha[3],
+    servico: linha[4],
+    preco: linha[5],
+    data: normalizarData(linha[6]),
+    horario: normalizarHorario(linha[7]),
+    pagamento: linha[8],
+    status: linha[9]
+  }));
+}
+
+function horarioOcupado(servico, data, horario) {
+  return lerAgendamentos().some(a =>
+    a.servico === servico &&
+    a.data === data &&
+    a.horario === horario &&
+    a.status !== 'Cancelado'
+  );
+}
+
+// GET ?data=aaaa-mm-dd&servico=Nome -> horários ocupados daquele serviço no dia
+function doGet(e) {
+  const data = e.parameter.data;
+  const servico = e.parameter.servico;
+
+  if (!data || !servico) {
+    return respostaJson({ ok: true, servico: 'agenda-salao' });
+  }
+
+  const ocupados = lerAgendamentos()
+    .filter(a => a.servico === servico && a.data === data && a.status !== 'Cancelado')
+    .map(a => a.horario);
+
+  return respostaJson({ ok: true, data: data, servico: servico, ocupados: ocupados });
+}
+
+// POST com JSON do agendamento -> grava, se não houver conflito
+function doPost(e) {
+  const trava = LockService.getScriptLock();
+  trava.waitLock(10000);
+
+  try {
+    const dados = JSON.parse(e.postData.contents);
+
+    const obrigatorios = ['nome', 'telefone', 'servico', 'data', 'horario', 'pagamento'];
+    for (const campo of obrigatorios) {
+      if (!dados[campo]) {
+        return respostaJson({ ok: false, erro: 'campo_faltando', campo: campo });
+      }
+    }
+
+    if (horarioOcupado(dados.servico, dados.data, dados.horario)) {
+      return respostaJson({
+        ok: false,
+        erro: 'horario_ocupado',
+        mensagem: 'Esse serviço já está agendado nesse dia e horário. Escolha outro horário.'
+      });
+    }
+
+    planilha().appendRow([
+      Utilities.getUuid(),
+      new Date(),
+      dados.nome,
+      dados.telefone,
+      dados.servico,
+      dados.preco || '',
+      dados.data,
+      dados.horario,
+      dados.pagamento,
+      'Pendente'
+    ]);
+
+    return respostaJson({ ok: true });
+  } finally {
+    trava.releaseLock();
+  }
+}
+
+// Rode esta função uma vez (▶ Executar) se quiser que o script
+// crie e formate as abas sozinho. Na planilha que já criamos,
+// ela já está pronta e esta função não é necessária.
+function prepararPlanilha() {
+  const arquivo = SpreadsheetApp.getActiveSpreadsheet();
+
+  let agendamentos = arquivo.getSheetByName('Agendamentos');
+  if (!agendamentos) agendamentos = arquivo.insertSheet('Agendamentos');
+
+  const cabecalho = ['ID', 'Criado em', 'Nome', 'Telefone', 'Serviço',
+                     'Preço', 'Data', 'Horário', 'Pagamento', 'Status'];
+  agendamentos.getRange(1, 1, 1, cabecalho.length).setValues([cabecalho]);
+  agendamentos.getRange(1, 1, 1, cabecalho.length)
+    .setBackground('#c9a227')
+    .setFontColor('#ffffff')
+    .setFontWeight('bold')
+    .setHorizontalAlignment('center');
+  agendamentos.setFrozenRows(1);
+
+  let servicos = arquivo.getSheetByName('Servicos');
+  if (!servicos) servicos = arquivo.insertSheet('Servicos');
+
+  if (servicos.getLastRow() === 0) {
+    servicos.getRange(1, 1, 11, 3).setValues([
+      ['Serviço', 'Preço', 'Ativo'],
+      ['Corte feminino', 80, 'Sim'],
+      ['Escova', 60, 'Sim'],
+      ['Coloração', 180, 'Sim'],
+      ['Luzes / Mechas', 250, 'Sim'],
+      ['Hidratação', 90, 'Sim'],
+      ['Manicure', 45, 'Sim'],
+      ['Pedicure', 50, 'Sim'],
+      ['Design de sobrancelha', 40, 'Sim'],
+      ['Maquiagem', 120, 'Sim'],
+      ['Penteado', 100, 'Sim']
+    ]);
+    servicos.getRange(1, 1, 1, 3)
+      .setBackground('#c9a227')
+      .setFontColor('#ffffff')
+      .setFontWeight('bold')
+      .setHorizontalAlignment('center');
+    servicos.setFrozenRows(1);
+  }
+}
