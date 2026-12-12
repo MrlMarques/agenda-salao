@@ -3,7 +3,7 @@ const WHATSAPP_SALAO = '5512991421077';
 
 // URL do Apps Script publicado como app da web (termina em /exec).
 // Enquanto estiver vazia, o agendamento vai só pelo WhatsApp.
-const URL_PLANILHA = '';
+const URL_PLANILHA = 'https://script.google.com/macros/s/AKfycbymcIKlfVFh3QXhODTfsC8-32vLLFazk5nBiX199J2QAuEalG54kmw-k4GbKguvk_1e/exec';
 
 const form = document.getElementById('form-agendamento');
 const selectServico = document.getElementById('servico');
