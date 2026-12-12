@@ -146,6 +146,7 @@
       <symbol id="icone-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="icone-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
       <symbol id="icone-atualizar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+      <symbol id="icone-sino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
       <symbol id="icone-sair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
       <symbol id="icone-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.86 9.86 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
     </defs>
@@ -178,7 +179,7 @@
   <!-- Painel -->
   <div id="painel" class="escondido flex-1 flex flex-col">
     <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-amber-100">
-      <div class="max-w-xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="max-w-xl lg:max-w-5xl mx-auto px-4 py-3 flex items-center gap-3">
         <div class="logo-salao shrink-0" role="img" aria-label="Espaço Luxo &amp; Charme Store" style="width: min(28vw, 110px);"></div>
         <div class="flex-1 min-w-0">
           <h1 class="fonte-titulo text-2xl sm:text-3xl font-semibold leading-tight" style="color: var(--dourado);">Painel do salão</h1>
@@ -188,7 +189,34 @@
       </div>
     </header>
 
-    <main class="flex-1 px-4 pt-5 pb-10 w-full max-w-xl mx-auto">
+    <main class="flex-1 px-4 pt-5 pb-10 w-full max-w-xl lg:max-w-5xl mx-auto">
+
+      <!-- Resumo do dia -->
+      <section class="mb-5">
+        <h2 class="fonte-titulo text-2xl font-semibold mb-3" style="color: var(--dourado);">Resumo do dia</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <article class="bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100 text-center">
+            <svg class="icone mx-auto mb-1" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-calendario"></use></svg>
+            <p id="resumo-total" class="text-2xl font-bold">–</p><p class="text-xs font-semibold" style="color: #a98a5b;">Agendamentos</p>
+          </article>
+          <article class="bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100 text-center">
+            <svg class="icone mx-auto mb-1" style="color: #b45309;" aria-hidden="true"><use href="#icone-relogio"></use></svg>
+            <p id="resumo-pendentes" class="text-2xl font-bold">–</p><p class="text-xs font-semibold" style="color: #a98a5b;">Pendentes</p>
+          </article>
+          <article class="bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100 text-center">
+            <svg class="icone mx-auto mb-1" style="color: #15803d;" aria-hidden="true"><use href="#icone-check"></use></svg>
+            <p id="resumo-confirmados" class="text-2xl font-bold">–</p><p class="text-xs font-semibold" style="color: #a98a5b;">Confirmados</p>
+          </article>
+          <article class="bg-white/80 backdrop-blur border border-amber-100 rounded-3xl p-4 shadow-lg shadow-amber-100 text-center">
+            <svg class="icone mx-auto mb-1" style="color: var(--dourado);" aria-hidden="true"><use href="#icone-tesoura"></use></svg>
+            <p id="resumo-concluidos" class="text-2xl font-bold">–</p><p class="text-xs font-semibold" style="color: #a98a5b;">Concluídos</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="lg:grid lg:grid-cols-[380px_1fr] lg:gap-5 lg:items-start">
+      <div>
+      <h2 class="fonte-titulo text-2xl font-semibold mb-3" style="color: var(--dourado);">Calendário</h2>
       <!-- Calendário do mês -->
       <section class="bg-white/80 backdrop-blur border border-amber-100 shadow-xl shadow-amber-100 rounded-3xl p-4 mb-5">
         <div class="flex items-center justify-between mb-3">
@@ -203,6 +231,8 @@
         <button id="botao-hoje" class="botao-com-icone mt-3 w-full text-sm font-semibold py-2 rounded-full border border-amber-200 bg-white"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-calendario"></use></svg>Ir para hoje</button>
       </section>
 
+      </div>
+      <section>
       <!-- Agendamentos do dia -->
       <div class="flex items-center justify-between mb-3">
         <h2 id="titulo-dia" class="fonte-titulo text-2xl font-semibold capitalize" style="color: var(--dourado);"></h2>
@@ -210,7 +240,12 @@
       </div>
       <p id="estado-lista" class="text-center text-sm py-6" style="color: #a98a5b;">Carregando…</p>
       <div id="lista-agendamentos" class="flex flex-col gap-3"></div>
+      </section>
+      </div>
 
+      <footer class="mt-10 text-center">
+        <p class="fonte-titulo italic text-lg" style="color: #a98a5b;">Espaço Luxo &amp; Charme · Onde o luxo encontra sua essência</p>
+      </footer>
     </main>
   </div>
 

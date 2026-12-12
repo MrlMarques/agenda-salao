@@ -140,6 +140,7 @@ function mostrarAgendamentos(agendamentos) {
         <p class="text-sm flex items-center gap-1.5" style="color: #a98a5b;"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-tesoura"></use></svg>${a.servico} · ${formatarPreco(a.preco)}</p>
         <p class="text-sm flex items-center gap-1.5" style="color: #a98a5b;"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-cartao"></use></svg>Pagamento: ${a.pagamento}</p>
         <div class="flex flex-wrap gap-2 mt-3">
+          <a href="${linkLembrete(a)}" target="_blank" rel="noopener" class="botao-com-icone text-sm font-semibold px-4 py-1.5 rounded-full border border-amber-300 bg-amber-50" style="color: #8a6d3b;"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-sino"></use></svg>Enviar lembrete</a>
           <a class="botao-com-icone text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #25d366, #128c7e);"
              href="https://wa.me/55${telefoneNumeros}" target="_blank" rel="noopener"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>WhatsApp ${a.telefone}</a>
           ${a.status === 'Pendente' ? `<button data-acao-status="Confirmado" class="botao-com-icone text-sm font-semibold px-4 py-1.5 rounded-full border border-green-300 bg-green-50 text-green-700"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-check"></use></svg>Confirmar</button>` : ''}
@@ -206,3 +207,17 @@ setTimeout(() => {
   const telaEntrada = document.getElementById('tela-entrada');
   if (telaEntrada) telaEntrada.remove();
 }, 3000);
+
+function renderizarResumo(agendamentos) {
+  const contar = status => agendamentos.filter(a => a.status === status).length;
+  document.getElementById('resumo-total').textContent = agendamentos.filter(a => a.status !== 'Cancelado').length;
+  document.getElementById('resumo-pendentes').textContent = contar('Pendente');
+  document.getElementById('resumo-confirmados').textContent = contar('Confirmado');
+  document.getElementById('resumo-concluidos').textContent = contar('Concluído');
+}
+
+function linkLembrete(a) {
+  const [ano, mes, dia] = dataSelecionada.split('-');
+  const mensagem = `Olá, ${a.nome}! ✨ Aqui é do Espaço Luxo & Charme. Passando para lembrar do seu agendamento de ${a.servico} no dia ${dia}/${mes}/${ano} às ${a.horario}. Qualquer imprevisto, é só nos avisar por aqui. Te esperamos! 💛`;
+  return `https://wa.me/55${a.telefone.replace(/\D/g, '')}?text=${encodeURIComponent(mensagem)}`;
+}
