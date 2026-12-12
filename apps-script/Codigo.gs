@@ -148,6 +148,29 @@ function doPost(e) {
   try {
     const dados = JSON.parse(e.postData.contents);
 
+    // Painel das funcionárias: confirmar, finalizar ou cancelar um agendamento
+    if (dados.acao === 'atualizarStatus') {
+      const conferencia = senhaDoPainelConfere(dados.chave);
+      if (conferencia === 'nao_configurada') {
+        return respostaJson({ ok: false, erro: 'senha_nao_configurada' });
+      }
+      if (conferencia !== 'ok') {
+        return respostaJson({ ok: false, erro: 'senha_incorreta' });
+      }
+      const permitidos = ['Pendente', 'Confirmado', 'Cancelado', 'Concluído'];
+      if (!permitidos.includes(dados.status)) {
+        return respostaJson({ ok: false, erro: 'status_invalido' });
+      }
+      const valores = planilha().getDataRange().getValues();
+      for (let i = 1; i < valores.length; i++) {
+        if (String(valores[i][0]) === String(dados.id)) {
+          planilha().getRange(i + 1, 10).setValue(dados.status);
+          return respostaJson({ ok: true, id: dados.id, status: dados.status });
+        }
+      }
+      return respostaJson({ ok: false, erro: 'agendamento_nao_encontrado' });
+    }
+
     const obrigatorios = ['nome', 'telefone', 'servico', 'data', 'horario', 'pagamento'];
     for (const campo of obrigatorios) {
       if (!dados[campo]) {

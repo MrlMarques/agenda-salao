@@ -139,11 +139,40 @@ function mostrarAgendamentos(agendamentos) {
         <h3 class="font-semibold">${a.nome}</h3>
         <p class="text-sm" style="color: #a98a5b;">${a.servico} · ${formatarPreco(a.preco)}</p>
         <p class="text-sm" style="color: #a98a5b;">Pagamento: ${a.pagamento}</p>
-        <a class="inline-block mt-2 text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #25d366, #128c7e);"
-           href="https://wa.me/55${telefoneNumeros}" target="_blank" rel="noopener">WhatsApp ${a.telefone}</a>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <a class="text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #25d366, #128c7e);"
+             href="https://wa.me/55${telefoneNumeros}" target="_blank" rel="noopener">WhatsApp ${a.telefone}</a>
+          ${a.status === 'Pendente' ? `<button data-acao-status="Confirmado" class="text-sm font-semibold px-4 py-1.5 rounded-full border border-green-300 bg-green-50 text-green-700">Confirmar</button>` : ''}
+          ${a.status !== 'Concluído' && a.status !== 'Cancelado' ? `<button data-acao-status="Concluído" class="text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #e5c15c, #c9a227);">Finalizar</button>` : ''}
+          ${a.status !== 'Cancelado' && a.status !== 'Concluído' ? `<button data-acao-status="Cancelado" class="text-sm font-semibold px-4 py-1.5 rounded-full border border-red-200 bg-red-50 text-red-700">Cancelar</button>` : ''}
+        </div>
       </div>`;
+    cartao.querySelectorAll('[data-acao-status]').forEach(botao => {
+      botao.addEventListener('click', () => atualizarStatus(a, botao.dataset.acaoStatus, botao));
+    });
     lista.appendChild(cartao);
   });
+}
+
+async function atualizarStatus(agendamento, novoStatus, botao) {
+  const rotulos = { 'Confirmado': 'confirmar', 'Concluído': 'finalizar', 'Cancelado': 'cancelar' };
+  if (!confirm(`Quer ${rotulos[novoStatus]} o agendamento de ${agendamento.nome} às ${agendamento.horario}?`)) return;
+
+  botao.disabled = true;
+  botao.textContent = 'Salvando…';
+  try {
+    const resposta = await fetch(URL_PLANILHA, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ acao: 'atualizarStatus', chave: senha, id: agendamento.id, status: novoStatus })
+    });
+    const dados = await resposta.json();
+    if (!dados.ok) throw new Error(dados.erro || 'erro');
+    selecionarDia(diaSelecionado);
+  } catch (erro) {
+    alert('Não consegui atualizar o status. Confira a internet e tente de novo.');
+    botao.disabled = false;
+  }
 }
 
 function mudarMes(passos) {
