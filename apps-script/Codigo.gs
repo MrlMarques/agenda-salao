@@ -66,8 +66,44 @@ function horarioOcupado(servico, data, horario) {
   );
 }
 
+// Senha do painel das funcionárias: fica nas propriedades do script,
+// nunca no código. Para configurar: Configurações do projeto (engrenagem)
+// > Propriedades do script > Adicionar: SENHA_PAINEL = a senha escolhida.
+function senhaDoPainelConfere(chave) {
+  const senha = PropertiesService.getScriptProperties().getProperty('SENHA_PAINEL');
+  if (!senha) return 'nao_configurada';
+  return chave === senha ? 'ok' : 'incorreta';
+}
+
 // GET ?data=aaaa-mm-dd&servico=Nome -> horários ocupados daquele serviço no dia
+// GET ?acao=listar&data=aaaa-mm-dd&chave=SENHA -> agendamentos do dia (painel)
+// GET ?acao=resumo&mes=aaaa-mm&chave=SENHA -> quantidade por dia no mês (painel)
 function doGet(e) {
+  const acao = e.parameter.acao;
+
+  if (acao === 'listar' || acao === 'resumo') {
+    const conferencia = senhaDoPainelConfere(e.parameter.chave);
+    if (conferencia === 'nao_configurada') {
+      return respostaJson({ ok: false, erro: 'senha_nao_configurada' });
+    }
+    if (conferencia !== 'ok') {
+      return respostaJson({ ok: false, erro: 'senha_incorreta' });
+    }
+
+    if (acao === 'listar') {
+      const agendamentos = lerAgendamentos()
+        .filter(a => a.data === e.parameter.data)
+        .sort((a, b) => a.horario.localeCompare(b.horario));
+      return respostaJson({ ok: true, data: e.parameter.data, agendamentos: agendamentos });
+    }
+
+    const dias = {};
+    lerAgendamentos()
+      .filter(a => a.data.slice(0, 7) === e.parameter.mes && a.status !== 'Cancelado')
+      .forEach(a => { dias[a.data] = (dias[a.data] || 0) + 1; });
+    return respostaJson({ ok: true, mes: e.parameter.mes, dias: dias });
+  }
+
   const data = e.parameter.data;
   const servico = e.parameter.servico;
 

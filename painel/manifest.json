@@ -1,0 +1,17 @@
+{
+  "name": "Espaço Luxo & Charme — Painel",
+  "short_name": "Luxo & Charme Painel",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#c9a227",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
