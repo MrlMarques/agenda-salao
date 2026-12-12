@@ -71,7 +71,7 @@ carregarAgendamentos();
 // Registro do Service Worker pro PWA
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
+    navigator.serviceWorker.register('sw.js')
       .then(reg => console.log('Service Worker tá on!', reg))
       .catch(err => console.log('Deu ruim no SW: ', err));
   });
