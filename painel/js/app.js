@@ -206,3 +206,17 @@ setTimeout(() => {
   const telaEntrada = document.getElementById('tela-entrada');
   if (telaEntrada) telaEntrada.remove();
 }, 3000);
+
+function renderizarResumo(agendamentos) {
+  const contar = status => agendamentos.filter(a => a.status === status).length;
+  document.getElementById('resumo-total').textContent = agendamentos.filter(a => a.status !== 'Cancelado').length;
+  document.getElementById('resumo-pendentes').textContent = contar('Pendente');
+  document.getElementById('resumo-confirmados').textContent = contar('Confirmado');
+  document.getElementById('resumo-concluidos').textContent = contar('Concluído');
+}
+
+function linkLembrete(a) {
+  const [ano, mes, dia] = dataSelecionada.split('-');
+  const mensagem = `Olá, ${a.nome}! ✨ Aqui é do Espaço Luxo & Charme. Passando para lembrar do seu agendamento de ${a.servico} no dia ${dia}/${mes}/${ano} às ${a.horario}. Qualquer imprevisto, é só nos avisar por aqui. Te esperamos! 💛`;
+  return `https://wa.me/55${a.telefone.replace(/\D/g, '')}?text=${encodeURIComponent(mensagem)}`;
+}
