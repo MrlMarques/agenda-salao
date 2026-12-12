@@ -149,12 +149,18 @@
 
   <!-- Painel -->
   <div id="painel" class="escondido flex-1 flex flex-col">
-    <header class="flex flex-col items-center pt-6 pb-2 px-4">
-      <div class="logo-salao" role="img" aria-label="Espaço Luxo &amp; Charme Store" style="width: min(46vw, 170px);"></div>
-      <h1 class="fonte-titulo text-2xl font-semibold mt-2" style="color: var(--dourado);">Agendamentos</h1>
+    <header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-amber-100">
+      <div class="max-w-xl mx-auto px-4 py-3 flex items-center gap-3">
+        <div class="logo-salao shrink-0" role="img" aria-label="Espaço Luxo &amp; Charme Store" style="width: min(30vw, 120px);"></div>
+        <div class="flex-1 min-w-0">
+          <h1 class="fonte-titulo text-2xl sm:text-3xl font-semibold leading-tight" style="color: var(--dourado);">Painel do salão</h1>
+          <p class="text-xs sm:text-sm" style="color: #a98a5b;">Agendamentos das funcionárias</p>
+        </div>
+        <button id="botao-sair" class="shrink-0 text-sm font-semibold px-4 py-2 rounded-full border border-amber-200 bg-white">Sair</button>
+      </div>
     </header>
 
-    <main class="flex-1 px-4 pb-10 w-full max-w-xl mx-auto">
+    <main class="flex-1 px-4 pt-5 pb-10 w-full max-w-xl mx-auto">
       <!-- Calendário do mês -->
       <section class="bg-white/80 backdrop-blur border border-amber-100 shadow-xl shadow-amber-100 rounded-3xl p-4 mb-5">
         <div class="flex items-center justify-between mb-3">
@@ -177,7 +183,6 @@
       <p id="estado-lista" class="text-center text-sm py-6" style="color: #a98a5b;">Carregando…</p>
       <div id="lista-agendamentos" class="flex flex-col gap-3"></div>
 
-      <button id="botao-sair" class="mt-8 w-full text-sm py-2 rounded-full border border-amber-200 bg-white/70">Sair do painel</button>
     </main>
   </div>
 
