@@ -157,6 +157,7 @@ function mudarMes(passos) {
 document.getElementById('mes-anterior').addEventListener('click', () => mudarMes(-1));
 document.getElementById('mes-seguinte').addEventListener('click', () => mudarMes(1));
 document.getElementById('botao-hoje').addEventListener('click', () => selecionarDia(hojeISO()));
+document.getElementById('botao-atualizar').addEventListener('click', () => selecionarDia(diaSelecionado));
 
 // Se já entrou nesta sessão, abre direto
 if (senha) {
@@ -171,3 +172,8 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(err => console.log('Deu ruim no SW: ', err));
   });
 }
+
+setTimeout(() => {
+  const telaEntrada = document.getElementById('tela-entrada');
+  if (telaEntrada) telaEntrada.remove();
+}, 3000);

@@ -113,6 +113,7 @@
     }
   </style>
   <style>
+    .escondido { display: none !important; }
     .dia-calendario { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 9999px; font-size: 0.9rem; position: relative; }
     .dia-calendario.hoje { outline: 2px solid var(--dourado); outline-offset: -2px; font-weight: 700; }
     .dia-calendario.selecionado { background: linear-gradient(135deg, #e5c15c, #c9a227); color: #fff; font-weight: 700; }
@@ -122,6 +123,13 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-stone-800">
+
+  <!-- Tela de entrada animada com o logotipo do salão -->
+  <div id="tela-entrada" aria-hidden="true">
+    <div class="logo-salao logo-entrada" role="img" aria-label="Espaço Luxo e Charme Store"></div>
+    <div class="linha-dourada"></div>
+    <p class="texto-entrada">Painel do salão</p>
+  </div>
 
   <!-- Tela de senha das funcionárias -->
   <section id="tela-senha" class="flex-1 flex flex-col items-center justify-center px-6 py-10">
@@ -162,7 +170,10 @@
       </section>
 
       <!-- Agendamentos do dia -->
-      <h2 id="titulo-dia" class="fonte-titulo text-2xl font-semibold mb-3 capitalize" style="color: var(--dourado);"></h2>
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="titulo-dia" class="fonte-titulo text-2xl font-semibold capitalize" style="color: var(--dourado);"></h2>
+        <button id="botao-atualizar" class="text-sm font-semibold px-4 py-1.5 rounded-full border border-amber-200 bg-white shrink-0">Atualizar</button>
+      </div>
       <p id="estado-lista" class="text-center text-sm py-6" style="color: #a98a5b;">Carregando…</p>
       <div id="lista-agendamentos" class="flex flex-col gap-3"></div>
 

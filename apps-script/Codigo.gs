@@ -31,13 +31,19 @@ function normalizarData(valor) {
   if (valor instanceof Date) {
     return Utilities.formatDate(valor, 'America/Sao_Paulo', 'yyyy-MM-dd');
   }
-  return String(valor).slice(0, 10);
+  const texto = String(valor).trim();
+  // Aceita também dd/mm/aaaa e dd-mm-aaaa, caso a data seja digitada na mão
+  const brasileira = texto.match(/^(\d{2})[/-](\d{2})[/-](\d{4})/);
+  if (brasileira) return `${brasileira[3]}-${brasileira[2]}-${brasileira[1]}`;
+  return texto.slice(0, 10);
 }
 
 function normalizarHorario(valor) {
   if (valor instanceof Date) {
     return Utilities.formatDate(valor, 'America/Sao_Paulo', 'HH:mm');
   }
+  const partes = String(valor).trim().match(/^(\d{1,2}):(\d{2})/);
+  if (partes) return `${partes[1].padStart(2, '0')}:${partes[2]}`;
   return String(valor).slice(0, 5);
 }
 
