@@ -171,3 +171,12 @@ if ('serviceWorker' in navigator) {
       .catch(err => console.log('Deu ruim no SW: ', err));
   });
 }
+
+// Cartões de serviço: seleciona no formulário e desce até ele
+document.querySelectorAll('[data-servico]').forEach(cartao => {
+  cartao.addEventListener('click', () => {
+    selectServico.value = cartao.dataset.servico;
+    selectServico.dispatchEvent(new Event('change'));
+    document.getElementById('aba-novo').scrollIntoView({ behavior: 'smooth' });
+  });
+});
