@@ -1,11 +1,11 @@
 {
-  "name": "Agenda Salão",
-  "short_name": "Agenda",
-  "description": "Gerenciamento de horários do salão",
+  "name": "Espaço Luxo & Charme — Agenda",
+  "short_name": "Luxo & Charme",
+  "description": "Agendamento de horários do Espaço Luxo & Charme",
   "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#d97706",
+  "background_color": "#fffdf8",
+  "theme_color": "#c9a227",
   "icons": [
     {
       "src": "icon-192.png",

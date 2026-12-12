@@ -3,19 +3,15 @@ function mudarAba(aba) {
   document.getElementById('aba-visao').classList.add('escondido');
   document.getElementById('aba-novo').classList.add('escondido');
   document.getElementById('btn-visao').classList.remove('aba-ativa');
-  document.getElementById('btn-visao').classList.add('text-gray-400');
   document.getElementById('btn-novo').classList.remove('aba-ativa');
-  document.getElementById('btn-novo').classList.add('text-gray-400');
 
   if (aba === 'visao') {
     document.getElementById('aba-visao').classList.remove('escondido');
     document.getElementById('btn-visao').classList.add('aba-ativa');
-    document.getElementById('btn-visao').classList.remove('text-gray-400');
     carregarAgendamentos();
   } else {
     document.getElementById('aba-novo').classList.remove('escondido');
     document.getElementById('btn-novo').classList.add('aba-ativa');
-    document.getElementById('btn-novo').classList.remove('text-gray-400');
   }
 }
 
@@ -25,7 +21,7 @@ const lista = document.getElementById('lista-agendamentos');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  
+
   const agendamento = {
     nome: document.getElementById('nome').value,
     horario: document.getElementById('horario').value,
@@ -34,34 +30,34 @@ form.addEventListener('submit', (e) => {
 
   let agendamentos = JSON.parse(localStorage.getItem('agenda-salao')) || [];
   agendamentos.push(agendamento);
-  
+
   // Ordenar por horário pra ficar bonitinho
   agendamentos.sort((a, b) => a.horario.localeCompare(b.horario));
-  
+
   localStorage.setItem('agenda-salao', JSON.stringify(agendamentos));
-  
+
   form.reset();
-  alert('Agendamento salvo no esquema!');
+  alert('Agendamento salvo com sucesso!');
   mudarAba('visao');
 });
 
 function carregarAgendamentos() {
   const agendamentos = JSON.parse(localStorage.getItem('agenda-salao')) || [];
   lista.innerHTML = '';
-  
+
   if (agendamentos.length === 0) {
-    lista.innerHTML = '<p class="text-gray-500 text-center mt-10">Nenhum cliente agendado pra hoje.</p>';
+    lista.innerHTML = '<p class="text-center mt-10" style="color: #a98a5b;">Nenhum cliente agendado pra hoje.</p>';
     return;
   }
 
-  agendamentos.forEach((item, index) => {
+  agendamentos.forEach((item) => {
     lista.innerHTML += `
-      <div class="bg-gray-800 p-4 border-l-4 border-yellow-500 rounded flex justify-between items-center shadow-lg">
+      <div class="bg-white/85 backdrop-blur p-4 border border-amber-100 border-l-4 rounded-2xl flex justify-between items-center shadow-lg shadow-amber-100" style="border-left-color: #d4af37;">
         <div>
-          <h3 class="font-bold text-lg text-white">${item.nome}</h3>
-          <p class="text-gray-400 text-sm">${item.servico}</p>
+          <h3 class="font-bold text-lg" style="color: #4a3421;">${item.nome}</h3>
+          <p class="text-sm" style="color: #a98a5b;">${item.servico}</p>
         </div>
-        <div class="text-yellow-500 font-bold text-xl">
+        <div class="font-bold text-xl" style="color: #b8860b;">
           ${item.horario}
         </div>
       </div>
