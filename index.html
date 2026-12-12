@@ -47,6 +47,8 @@
       box-shadow: 0 6px 16px rgba(184, 134, 11, 0.35);
     }
     .escondido { display: none; }
+    input, select { max-width: 100%; box-sizing: border-box; min-width: 0; }
+    input[type="date"] { -webkit-appearance: none; appearance: none; }
 
     /* ===== Animação de entrada com a identidade do salão ===== */
     #tela-entrada {
@@ -123,29 +125,14 @@
   <!-- Header com a identidade visual do salão -->
   <header class="bg-white/70 backdrop-blur p-3 text-center border-b border-amber-200 entrada-suave atraso-1">
     <div class="logo-salao mx-auto" role="img" aria-label="Espaço Luxo e Charme Store"
-         style="width: min(62vw, 250px); aspect-ratio: 900 / 682;"></div>
-    <p class="fonte-titulo italic text-lg leading-none" style="color: var(--dourado);">Onde o luxo encontra sua essência</p>
+         style="width: min(58vw, 220px); aspect-ratio: 900 / 682;"></div>
   </header>
-
-  <!-- Navegação das Abas -->
-  <nav class="flex gap-2 justify-center p-3 entrada-suave atraso-2">
-    <button id="btn-visao" class="aba-ativa font-semibold py-2 px-4 rounded-full w-1/2 max-w-52 transition" onclick="mudarAba('visao')">Visão Geral</button>
-    <button id="btn-novo" class="font-semibold py-2 px-4 rounded-full w-1/2 max-w-52 bg-white/80 border border-amber-200 transition" style="color: var(--dourado);" onclick="mudarAba('novo')">Novo Agendamento</button>
-  </nav>
 
   <!-- Conteúdo Principal -->
   <main class="p-4 flex-1 overflow-y-auto entrada-suave atraso-3">
 
-    <!-- Aba: Visão Geral -->
-    <section id="aba-visao" class="max-w-xl mx-auto">
-      <h2 class="fonte-titulo text-3xl font-semibold mb-4 text-center" style="color: var(--dourado);">Horários de Hoje</h2>
-      <div id="lista-agendamentos" class="space-y-3">
-        <!-- Os cards de clientes vão aparecer aqui via JavaScript -->
-      </div>
-    </section>
-
-    <!-- Aba: Novo Agendamento -->
-    <section id="aba-novo" class="escondido max-w-xl mx-auto">
+    <!-- Agendamento -->
+    <section id="aba-novo" class="max-w-xl mx-auto">
       <h2 class="fonte-titulo text-3xl font-semibold mb-4 text-center" style="color: var(--dourado);">Agende seu horário</h2>
       <form id="form-agendamento" class="flex flex-col gap-4 bg-white/80 backdrop-blur border border-amber-100 shadow-xl shadow-amber-100 rounded-3xl p-5">
         <div>
@@ -155,7 +142,7 @@
         </div>
         <div>
           <label class="block text-sm mb-1 font-medium">Seu WhatsApp</label>
-          <input type="tel" id="telefone" required placeholder="(12) 99999-9999"
+          <input type="tel" id="telefone" required placeholder="(12) 99999-9999" inputmode="numeric" autocomplete="tel" maxlength="15"
                  class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
         </div>
         <div>
@@ -175,7 +162,7 @@
             <option value="Penteado" data-preco="100">Penteado — R$ 100,00</option>
           </select>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-3">
           <div>
             <label class="block text-sm mb-1 font-medium">Data</label>
             <input type="date" id="data" required
