@@ -6,6 +6,9 @@
   <title>Espaço Luxo &amp; Charme — Painel</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#c9a227">
+  <meta name="description" content="Painel das funcionárias do Espaço Luxo &amp; Charme: agendamentos do dia.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -111,6 +114,13 @@
       #tela-entrada { display: none; }
       .entrada-suave, .logo-entrada, .linha-dourada, .texto-entrada { animation: none; }
     }
+
+    .icone { width: 18px; height: 18px; flex-shrink: 0; }
+    .icone-pequeno { width: 15px; height: 15px; flex-shrink: 0; }
+    .rotulo { display: flex; align-items: center; gap: 6px; color: #8a6d3b; }
+    .botao-com-icone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    input, select { transition: border-color .2s ease, box-shadow .2s ease; }
+    input:focus, select:focus { border-color: var(--dourado) !important; box-shadow: 0 0 0 3px rgba(201, 162, 39, .18); }
   </style>
   <style>
     .escondido { display: none !important; }
@@ -124,6 +134,23 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-stone-800">
+  <!-- Ícones do salão (SVG, sem depender de fonte externa) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="icone-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+      <symbol id="icone-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></symbol>
+      <symbol id="icone-tesoura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></symbol>
+      <symbol id="icone-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="icone-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="icone-cartao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+      <symbol id="icone-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="icone-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="icone-atualizar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+      <symbol id="icone-sair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+      <symbol id="icone-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.86 9.86 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+    </defs>
+  </svg>
+
 
   <!-- Tela de entrada animada com o logotipo do salão -->
   <div id="tela-entrada" aria-hidden="true">
@@ -157,7 +184,7 @@
           <h1 class="fonte-titulo text-2xl sm:text-3xl font-semibold leading-tight" style="color: var(--dourado);">Painel do salão</h1>
           <p class="text-xs sm:text-sm" style="color: #a98a5b;">Agendamentos das funcionárias</p>
         </div>
-        <button id="botao-sair" class="shrink-0 text-sm font-semibold px-4 py-2 rounded-full border border-amber-200 bg-white">Sair</button>
+        <button id="botao-sair" class="botao-com-icone shrink-0 text-sm font-semibold px-4 py-2 rounded-full border border-amber-200 bg-white"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-sair"></use></svg>Sair</button>
       </div>
     </header>
 
@@ -165,21 +192,21 @@
       <!-- Calendário do mês -->
       <section class="bg-white/80 backdrop-blur border border-amber-100 shadow-xl shadow-amber-100 rounded-3xl p-4 mb-5">
         <div class="flex items-center justify-between mb-3">
-          <button id="mes-anterior" class="w-9 h-9 rounded-full border border-amber-200 bg-white font-bold" aria-label="Mês anterior">‹</button>
+          <button id="mes-anterior" class="w-9 h-9 rounded-full border border-amber-200 bg-white flex items-center justify-center" aria-label="Mês anterior"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
           <h2 id="titulo-mes" class="fonte-titulo text-2xl font-semibold capitalize" style="color: var(--dourado);"></h2>
-          <button id="mes-seguinte" class="w-9 h-9 rounded-full border border-amber-200 bg-white font-bold" aria-label="Próximo mês">›</button>
+          <button id="mes-seguinte" class="w-9 h-9 rounded-full border border-amber-200 bg-white flex items-center justify-center" aria-label="Próximo mês"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
         <div class="grid grid-cols-7 text-center text-xs font-semibold mb-1" style="color: #a98a5b;">
           <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
         </div>
         <div id="calendario" class="grid grid-cols-7 gap-1"></div>
-        <button id="botao-hoje" class="mt-3 w-full text-sm font-semibold py-2 rounded-full border border-amber-200 bg-white">Ir para hoje</button>
+        <button id="botao-hoje" class="botao-com-icone mt-3 w-full text-sm font-semibold py-2 rounded-full border border-amber-200 bg-white"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-calendario"></use></svg>Ir para hoje</button>
       </section>
 
       <!-- Agendamentos do dia -->
       <div class="flex items-center justify-between mb-3">
         <h2 id="titulo-dia" class="fonte-titulo text-2xl font-semibold capitalize" style="color: var(--dourado);"></h2>
-        <button id="botao-atualizar" class="text-sm font-semibold px-4 py-1.5 rounded-full border border-amber-200 bg-white shrink-0">Atualizar</button>
+        <button id="botao-atualizar" class="botao-com-icone text-sm font-semibold px-4 py-1.5 rounded-full border border-amber-200 bg-white shrink-0"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-atualizar"></use></svg>Atualizar</button>
       </div>
       <p id="estado-lista" class="text-center text-sm py-6" style="color: #a98a5b;">Carregando…</p>
       <div id="lista-agendamentos" class="flex flex-col gap-3"></div>

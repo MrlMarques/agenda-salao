@@ -8,6 +8,10 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <meta name="theme-color" content="#c9a227">
+  <meta name="description" content="Agende seu horário no Espaço Luxo &amp; Charme Store pelo celular e confirme pelo WhatsApp.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -111,9 +115,33 @@
       #tela-entrada { display: none; }
       .entrada-suave, .logo-entrada, .linha-dourada, .texto-entrada { animation: none; }
     }
+
+    .icone { width: 18px; height: 18px; flex-shrink: 0; }
+    .icone-pequeno { width: 15px; height: 15px; flex-shrink: 0; }
+    .rotulo { display: flex; align-items: center; gap: 6px; color: #8a6d3b; }
+    .botao-com-icone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    input, select { transition: border-color .2s ease, box-shadow .2s ease; }
+    input:focus, select:focus { border-color: var(--dourado) !important; box-shadow: 0 0 0 3px rgba(201, 162, 39, .18); }
   </style>
 </head>
 <body class="h-screen flex flex-col">
+  <!-- Ícones do salão (SVG, sem depender de fonte externa) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="icone-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+      <symbol id="icone-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></symbol>
+      <symbol id="icone-tesoura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></symbol>
+      <symbol id="icone-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="icone-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="icone-cartao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+      <symbol id="icone-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="icone-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="icone-atualizar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+      <symbol id="icone-sair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+      <symbol id="icone-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.86 9.86 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+    </defs>
+  </svg>
+
 
   <!-- Tela de entrada animada com o logotipo do salão -->
   <div id="tela-entrada" aria-hidden="true">
@@ -132,21 +160,26 @@
   <main class="p-4 flex-1 overflow-y-auto entrada-suave atraso-3">
 
     <!-- Agendamento -->
-    <section id="aba-novo" class="max-w-xl mx-auto">
-      <h2 class="fonte-titulo text-3xl font-semibold mb-4 text-center" style="color: var(--dourado);">Agende seu horário</h2>
+    <section id="aba-novo" class="max-w-xl sm:max-w-2xl mx-auto w-full">
+      <h2 class="fonte-titulo text-3xl font-semibold mb-3 text-center" style="color: var(--dourado);">Agende seu horário</h2>
+      <div class="flex flex-wrap justify-center gap-2 mb-5 text-xs font-medium" style="color: #8a6d3b;">
+        <span class="inline-flex items-center gap-1.5 bg-white/70 border border-amber-100 rounded-full px-3 py-1.5"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-calendario"></use></svg>Agendamento online</span>
+        <span class="inline-flex items-center gap-1.5 bg-white/70 border border-amber-100 rounded-full px-3 py-1.5"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-relogio"></use></svg>Horários atualizados</span>
+        <span class="inline-flex items-center gap-1.5 bg-white/70 border border-amber-100 rounded-full px-3 py-1.5"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>Confirmação pelo WhatsApp</span>
+      </div>
       <form id="form-agendamento" class="flex flex-col gap-4 bg-white/80 backdrop-blur border border-amber-100 shadow-xl shadow-amber-100 rounded-3xl p-5">
         <div>
-          <label class="block text-sm mb-1 font-medium">Seu nome</label>
+          <label class="rotulo text-sm mb-1 font-medium"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-usuario"></use></svg>Seu nome</label>
           <input type="text" id="nome" required placeholder="Como podemos te chamar?"
                  class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
         </div>
         <div>
-          <label class="block text-sm mb-1 font-medium">Seu WhatsApp</label>
+          <label class="rotulo text-sm mb-1 font-medium"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-telefone"></use></svg>Seu WhatsApp</label>
           <input type="tel" id="telefone" required placeholder="(12) 99999-9999" inputmode="numeric" autocomplete="tel" maxlength="15"
                  class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
         </div>
         <div>
-          <label class="block text-sm mb-1 font-medium">Serviço</label>
+          <label class="rotulo text-sm mb-1 font-medium"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-tesoura"></use></svg>Serviço</label>
           <select id="servico" required
                   class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
             <option value="" disabled selected>Escolha o serviço</option>
@@ -164,12 +197,12 @@
         </div>
         <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-3">
           <div>
-            <label class="block text-sm mb-1 font-medium">Data</label>
+            <label class="rotulo text-sm mb-1 font-medium"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-calendario"></use></svg>Data</label>
             <input type="date" id="data" required
                    class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
           </div>
           <div>
-            <label class="block text-sm mb-1 font-medium">Horário</label>
+            <label class="rotulo text-sm mb-1 font-medium"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-relogio"></use></svg>Horário</label>
             <select id="horario" required
                     class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
               <option value="" disabled selected>Escolha</option>
@@ -180,7 +213,7 @@
           </div>
         </div>
         <div>
-          <label class="block text-sm mb-1 font-medium">Forma de pagamento</label>
+          <label class="rotulo text-sm mb-1 font-medium"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-cartao"></use></svg>Forma de pagamento</label>
           <select id="pagamento" required
                   class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
             <option value="" disabled selected>Como você prefere pagar?</option>
@@ -192,9 +225,9 @@
         </div>
         <p id="resumo" class="text-center text-sm hidden" style="color: #a98a5b;"></p>
         <p id="aviso-horario" class="text-center text-sm hidden" style="color: #b3261e;"></p>
-        <button type="submit" class="text-white font-bold p-3 rounded-full mt-2 shadow-lg shadow-green-200 transition hover:brightness-110"
+        <button type="submit" class="botao-com-icone text-white font-bold p-3 rounded-full mt-2 shadow-lg shadow-green-200 transition hover:brightness-110"
                 style="background: linear-gradient(135deg, #25d366, #128c7e);">
-          ENVIAR AGENDAMENTO PELO WHATSAPP
+          <svg class="icone" aria-hidden="true"><use href="#icone-whatsapp"></use></svg> ENVIAR AGENDAMENTO PELO WHATSAPP
         </button>
       </form>
     </section>

@@ -137,14 +137,14 @@ function mostrarAgendamentos(agendamentos) {
       </div>
       <div class="flex-1 min-w-0">
         <h3 class="font-semibold">${a.nome}</h3>
-        <p class="text-sm" style="color: #a98a5b;">${a.servico} · ${formatarPreco(a.preco)}</p>
-        <p class="text-sm" style="color: #a98a5b;">Pagamento: ${a.pagamento}</p>
+        <p class="text-sm flex items-center gap-1.5" style="color: #a98a5b;"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-tesoura"></use></svg>${a.servico} · ${formatarPreco(a.preco)}</p>
+        <p class="text-sm flex items-center gap-1.5" style="color: #a98a5b;"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-cartao"></use></svg>Pagamento: ${a.pagamento}</p>
         <div class="flex flex-wrap gap-2 mt-3">
-          <a class="text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #25d366, #128c7e);"
-             href="https://wa.me/55${telefoneNumeros}" target="_blank" rel="noopener">WhatsApp ${a.telefone}</a>
-          ${a.status === 'Pendente' ? `<button data-acao-status="Confirmado" class="text-sm font-semibold px-4 py-1.5 rounded-full border border-green-300 bg-green-50 text-green-700">Confirmar</button>` : ''}
-          ${a.status !== 'Concluído' && a.status !== 'Cancelado' ? `<button data-acao-status="Concluído" class="text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #e5c15c, #c9a227);">Finalizar</button>` : ''}
-          ${a.status !== 'Cancelado' && a.status !== 'Concluído' ? `<button data-acao-status="Cancelado" class="text-sm font-semibold px-4 py-1.5 rounded-full border border-red-200 bg-red-50 text-red-700">Cancelar</button>` : ''}
+          <a class="botao-com-icone text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #25d366, #128c7e);"
+             href="https://wa.me/55${telefoneNumeros}" target="_blank" rel="noopener"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-whatsapp"></use></svg>WhatsApp ${a.telefone}</a>
+          ${a.status === 'Pendente' ? `<button data-acao-status="Confirmado" class="botao-com-icone text-sm font-semibold px-4 py-1.5 rounded-full border border-green-300 bg-green-50 text-green-700"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-check"></use></svg>Confirmar</button>` : ''}
+          ${a.status !== 'Concluído' && a.status !== 'Cancelado' ? `<button data-acao-status="Concluído" class="botao-com-icone text-sm font-semibold text-white px-4 py-1.5 rounded-full" style="background: linear-gradient(135deg, #e5c15c, #c9a227);"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-check"></use></svg>Finalizar</button>` : ''}
+          ${a.status !== 'Cancelado' && a.status !== 'Concluído' ? `<button data-acao-status="Cancelado" class="botao-com-icone text-sm font-semibold px-4 py-1.5 rounded-full border border-red-200 bg-red-50 text-red-700"><svg class="icone-pequeno" aria-hidden="true"><use href="#icone-x"></use></svg>Cancelar</button>` : ''}
         </div>
       </div>`;
     cartao.querySelectorAll('[data-acao-status]').forEach(botao => {
