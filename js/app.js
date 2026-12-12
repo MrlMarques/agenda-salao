@@ -19,25 +19,60 @@ function mudarAba(aba) {
 const form = document.getElementById('form-agendamento');
 const lista = document.getElementById('lista-agendamentos');
 
+// WhatsApp do salão que recebe os agendamentos
+const WHATSAPP_SALAO = '5512991421077';
+
+const selectServico = document.getElementById('servico');
+const resumo = document.getElementById('resumo');
+
+function precoDoServico() {
+  const opcao = selectServico.options[selectServico.selectedIndex];
+  return opcao && opcao.dataset.preco ? Number(opcao.dataset.preco) : 0;
+}
+
+function formatarPreco(valor) {
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+selectServico.addEventListener('change', () => {
+  resumo.textContent = `${selectServico.value} · ${formatarPreco(precoDoServico())}`;
+  resumo.classList.remove('hidden');
+});
+
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
   const agendamento = {
     nome: document.getElementById('nome').value,
+    telefone: document.getElementById('telefone').value,
+    servico: selectServico.value,
+    preco: precoDoServico(),
+    data: document.getElementById('data').value,
     horario: document.getElementById('horario').value,
-    servico: document.getElementById('servico').value
+    pagamento: document.getElementById('pagamento').value
   };
 
+  // Salva também no aparelho, pra aba Visão Geral
   let agendamentos = JSON.parse(localStorage.getItem('agenda-salao')) || [];
   agendamentos.push(agendamento);
-
-  // Ordenar por horário pra ficar bonitinho
-  agendamentos.sort((a, b) => a.horario.localeCompare(b.horario));
-
+  agendamentos.sort((a, b) => (a.data + a.horario).localeCompare(b.data + b.horario));
   localStorage.setItem('agenda-salao', JSON.stringify(agendamentos));
 
+  const dataBonita = agendamento.data.split('-').reverse().join('/');
+  const mensagem = [
+    'Olá, Espaço Luxo & Charme! Quero agendar um horário.',
+    '',
+    `Nome: ${agendamento.nome}`,
+    `WhatsApp: ${agendamento.telefone}`,
+    `Serviço: ${agendamento.servico} (${formatarPreco(agendamento.preco)})`,
+    `Data: ${dataBonita} às ${agendamento.horario}`,
+    `Pagamento: ${agendamento.pagamento}`
+  ].join('\n');
+
+  window.open(`https://wa.me/${WHATSAPP_SALAO}?text=${encodeURIComponent(mensagem)}`, '_blank');
+
   form.reset();
-  alert('Agendamento salvo com sucesso!');
+  resumo.classList.add('hidden');
   mudarAba('visao');
 });
 
@@ -55,7 +90,7 @@ function carregarAgendamentos() {
       <div class="bg-white/85 backdrop-blur p-4 border border-amber-100 border-l-4 rounded-2xl flex justify-between items-center shadow-lg shadow-amber-100" style="border-left-color: #d4af37;">
         <div>
           <h3 class="font-bold text-lg" style="color: #4a3421;">${item.nome}</h3>
-          <p class="text-sm" style="color: #a98a5b;">${item.servico}</p>
+          <p class="text-sm" style="color: #a98a5b;">${item.servico}${item.preco ? ' · ' + formatarPreco(item.preco) : ''}</p>
         </div>
         <div class="font-bold text-xl" style="color: #b8860b;">
           ${item.horario}

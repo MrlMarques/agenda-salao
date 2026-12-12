@@ -147,23 +147,67 @@
 
     <!-- Aba: Novo Agendamento -->
     <section id="aba-novo" class="escondido max-w-xl mx-auto">
-      <h2 class="fonte-titulo text-3xl font-semibold mb-4 text-center" style="color: var(--dourado);">Marcar Cliente</h2>
+      <h2 class="fonte-titulo text-3xl font-semibold mb-4 text-center" style="color: var(--dourado);">Agende seu horário</h2>
       <form id="form-agendamento" class="flex flex-col gap-4 bg-white/80 backdrop-blur border border-amber-100 shadow-xl shadow-amber-100 rounded-3xl p-5">
         <div>
-          <label class="block text-sm mb-1 font-medium">Nome do Cliente</label>
-          <input type="text" id="nome" required class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
+          <label class="block text-sm mb-1 font-medium">Seu nome</label>
+          <input type="text" id="nome" required placeholder="Como podemos te chamar?"
+                 class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
         </div>
         <div>
-          <label class="block text-sm mb-1 font-medium">Horário</label>
-          <input type="time" id="horario" required class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
+          <label class="block text-sm mb-1 font-medium">Seu WhatsApp</label>
+          <input type="tel" id="telefone" required placeholder="(12) 99999-9999"
+                 class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
         </div>
         <div>
-          <label class="block text-sm mb-1 font-medium">Serviço (Corte, Barba, etc)</label>
-          <input type="text" id="servico" required class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
+          <label class="block text-sm mb-1 font-medium">Serviço</label>
+          <select id="servico" required
+                  class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <option value="" disabled selected>Escolha o serviço</option>
+            <option value="Corte feminino" data-preco="80">Corte feminino — R$ 80,00</option>
+            <option value="Escova" data-preco="60">Escova — R$ 60,00</option>
+            <option value="Coloração" data-preco="180">Coloração — R$ 180,00</option>
+            <option value="Luzes / Mechas" data-preco="250">Luzes / Mechas — R$ 250,00</option>
+            <option value="Hidratação" data-preco="90">Hidratação — R$ 90,00</option>
+            <option value="Manicure" data-preco="45">Manicure — R$ 45,00</option>
+            <option value="Pedicure" data-preco="50">Pedicure — R$ 50,00</option>
+            <option value="Design de sobrancelha" data-preco="40">Design de sobrancelha — R$ 40,00</option>
+            <option value="Maquiagem" data-preco="120">Maquiagem — R$ 120,00</option>
+            <option value="Penteado" data-preco="100">Penteado — R$ 100,00</option>
+          </select>
         </div>
-        <button type="submit" class="text-white font-bold p-3 rounded-full mt-2 shadow-lg shadow-amber-200 transition hover:brightness-110"
-                style="background: linear-gradient(135deg, #d4af37, #b8860b);">
-          SALVAR AGENDAMENTO
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm mb-1 font-medium">Data</label>
+            <input type="date" id="data" required
+                   class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
+          </div>
+          <div>
+            <label class="block text-sm mb-1 font-medium">Horário</label>
+            <select id="horario" required
+                    class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
+              <option value="" disabled selected>Escolha</option>
+              <option>09:00</option><option>10:00</option><option>11:00</option>
+              <option>13:00</option><option>14:00</option><option>15:00</option>
+              <option>16:00</option><option>17:00</option><option>18:00</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm mb-1 font-medium">Forma de pagamento</label>
+          <select id="pagamento" required
+                  class="w-full p-3 bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <option value="" disabled selected>Como você prefere pagar?</option>
+            <option>Pix</option>
+            <option>Cartão de crédito</option>
+            <option>Cartão de débito</option>
+            <option>Dinheiro</option>
+          </select>
+        </div>
+        <p id="resumo" class="text-center text-sm hidden" style="color: #a98a5b;"></p>
+        <button type="submit" class="text-white font-bold p-3 rounded-full mt-2 shadow-lg shadow-green-200 transition hover:brightness-110"
+                style="background: linear-gradient(135deg, #25d366, #128c7e);">
+          ENVIAR AGENDAMENTO PELO WHATSAPP
         </button>
       </form>
     </section>
